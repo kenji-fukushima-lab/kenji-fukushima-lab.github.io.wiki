@@ -1,8 +1,5 @@
 # Blog Post Instructions / ブログ投稿手順
 
-このページは GitHub Wiki 用の案内文としても使えるように作成しています。  
-This page is also written so it can be copied to GitHub Wiki.
-
 ## Quick Links / よく使うリンク
 
 - Blog post submission form (direct): <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/issues/new?template=3_blog_post.yml>
