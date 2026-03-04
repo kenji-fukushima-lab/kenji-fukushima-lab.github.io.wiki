@@ -3,8 +3,6 @@
 ## Quick Links / よく使うリンク
 
 - Blog post submission form (direct): <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/issues/new?template=3_blog_post.yml>
-- Issue template chooser: <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/issues/new/choose>
-- Open blog submission issues: <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/issues?q=is%3Aissue+is%3Aopen+label%3Ablog-post>
 - Blog submission workflow runs: <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/actions/workflows/blog-post-submission.yml>
 - Pull requests: <https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/pulls>
 - Published site: <https://kenji-fukushima-lab.github.io/>
