@@ -1,1 +1,1 @@
-Welcome to the kenji-fukushima-lab.github.io wiki!
+[Blog Post Instructions](https://github.com/kenji-fukushima-lab/kenji-fukushima-lab.github.io/wiki/Blog-Post-Instructions)
