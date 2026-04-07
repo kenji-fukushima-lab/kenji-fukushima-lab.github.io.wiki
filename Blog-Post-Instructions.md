@@ -30,6 +30,8 @@
   `URL Slug` を空欄にすると、タイトルから自動生成されます。
 - Author is derived automatically from the GitHub account that submitted the Issue.
   投稿者は Issue を送信した GitHub アカウントから自動取得されます。
+- The workflow also applies the `blog-post` label automatically if it is missing.
+  `blog-post` ラベルが付いていない場合でも、workflow 側で自動付与されます。
 - GitHub attachments dropped into the body are downloaded and localized automatically. External image URLs are left as-is.
   本文欄にドロップした GitHub 添付画像は自動でダウンロードされてローカル化されます。外部画像 URL はそのまま残ります。
 - If the automation fails, edit the Issue and save it again to rerun the workflow.
@@ -43,6 +45,7 @@
 - Attachment image links are rewritten to local assets and inserted with `figure.liquid`.
 - EXIF orientation is corrected automatically when needed.
 - Large attached raster images are optimized automatically to fit the current workflow budget when possible.
+- The Issue receives a bot comment with the PR link after the pull request is created.
 - For submissions from non-maintainers, maintainer review is requested automatically.
 - Publication happens only after maintainer review and merge.
 

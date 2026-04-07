@@ -21,6 +21,8 @@
   このフォームは自分自身のプロフィール更新用です。
 - The target profile file is usually detected automatically by matching the Issue submitter's GitHub username to the profile's `github:` field.
   通常は、Issue を送信した GitHub ユーザー名とプロフィール front matter の `github:` を照合して対象ファイルが自動判定されます。
+- The workflow also applies the `profile-update` label automatically if it is missing.
+  `profile-update` ラベルが付いていない場合でも、workflow 側で自動付与されます。
 - Whether the update is for your own profile is checked automatically. There is no confirmation checkbox.
   自分のプロフィール更新かどうかは自動判定されます。確認用のチェック項目はありません。
 - If no profile file has a matching `github:` value yet, the workflow fails. In that case, ask a maintainer to fix the profile file first.
@@ -41,8 +43,8 @@
   `website` や `instagram`、`researchmap` などの値を消したいときは `CLEAR` と入力してください。
 - This form updates front matter only. Free-form profile body text and moving profile files are out of scope.
   このフォームで更新できるのは front matter のみです。本文とプロフィールファイルの移動は対象外です。
-- You must submit at least one actual change. If every field stays the same, the automation fails.
-  実際の変更が1つ以上必要です。すべて現在値のままだと自動処理は失敗します。
+- You must submit at least one actual change to create a PR. If every field stays the same, the workflow finishes without a PR and leaves a bot comment explaining that no changes were detected.
+  PR を作るには、実際の変更が1つ以上必要です。すべて現在値のままなら、workflow は PR を作らずに終了し、「変更がなかった」ことを bot コメントで知らせます。
 - If the automation fails, edit the Issue and save it again to rerun the workflow.
   自動処理に失敗した場合は、Issue を編集して保存し直すと再実行されます。
 
@@ -85,11 +87,13 @@
 ### What Happens After Submission / 投稿後の自動処理
 
 - The Issue title is updated automatically to `Profile update for <name>`.
-- The matching profile markdown file under `_profiles/` is updated in place.
+- The matching profile markdown file under `_profiles/` (usually `_profiles/current_members/`) is updated in place.
 - If you uploaded a new profile photo, the image file is saved under `assets/img/people/` in a site-compatible format.
 - A pull request is created automatically.
+- The Issue receives a bot comment with the PR link in Japanese and English.
 - For submissions from non-maintainers, maintainer review is requested automatically.
-- If the workflow cannot find your profile file, finds no real change, or receives an invalid photo attachment, it leaves a bot comment on the Issue explaining the failure.
+- If the workflow cannot find your profile file or receives an invalid photo attachment, it leaves a bot comment on the Issue explaining the failure.
+- If the workflow finds no real change, it finishes without a PR and leaves a bot comment saying no changes were detected.
 - After review and merge, the updated profile is reflected on the published site.
 
 ## Examples / 入力例
