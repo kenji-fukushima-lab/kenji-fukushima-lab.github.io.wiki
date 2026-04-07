@@ -9,45 +9,52 @@
 
 ## For Lab Members / ラボメンバー向け
 
-1. Open the submission form (`📝 Blog post submission`) from the link above.
-2. In the issue header, fill `Add a title` (issue management only).
+1. Open the submission form `📝 Blog post submission` from the link above.
+2. Ignore `Add a title` in the Issue header. It is for issue tracking only and will be updated automatically after submission.
 3. Fill these form fields:
    - `記事タイトル / Post Title`
    - `記事日付 / Article Date (YYYY-MM-DD)`
-   - `言語 / Language`
+   - `言語 / Language` (`ja` or `en-us`)
    - `URLスラッグ / URL Slug（英数字とハイフン、任意 / optional）`
    - `本文 / Body (Markdown)`
-   - `確認事項 / Confirmation`
 4. If you need images, drag and drop them into `本文 / Body (Markdown)`.
-5. Submit the issue.
+5. Submit the Issue.
 
 ### Field Notes / 入力時の注意
 
-- `Add a title` is only for issue tracking.  
-  `Add a title` は Issue 管理用です。
-- The real blog title comes from `記事タイトル / Post Title`.  
-  記事タイトルは `記事タイトル / Post Title` が使われます。
-- `記事日付 / Article Date (YYYY-MM-DD)` is the date displayed on the article page, not the publication timing.  
+- `記事タイトル / Post Title` is the title actually used in the generated blog post.
+  記事タイトルとして使われるのは `記事タイトル / Post Title` です。
+- `記事日付 / Article Date (YYYY-MM-DD)` is the date shown on the article page, not the publication timing.
   `記事日付 / Article Date` は記事ページに表示される日付で、公開タイミングそのものではありません。
-- Author is auto-generated from GitHub username (no input field required).  
-  投稿者は GitHub ユーザー名から自動生成されます（入力欄はありません）。
-- Example author format: `<a href="https://github.com/kfuku52">kfuku52</a> (Kenji Fukushima)`.
+- If `URL Slug` is blank, it is generated automatically from the title.
+  `URL Slug` を空欄にすると、タイトルから自動生成されます。
+- Author is derived automatically from the GitHub account that submitted the Issue.
+  投稿者は Issue を送信した GitHub アカウントから自動取得されます。
+- GitHub attachments dropped into the body are downloaded and localized automatically. External image URLs are left as-is.
+  本文欄にドロップした GitHub 添付画像は自動でダウンロードされてローカル化されます。外部画像 URL はそのまま残ります。
+- If the automation fails, edit the Issue and save it again to rerun the workflow.
+  自動処理に失敗した場合は、Issue を編集して保存し直すと再実行されます。
 
 ### What Happens After Submission / 投稿後の自動処理
 
-- A pull request is created automatically from your issue.
+- The Issue title is updated automatically to `Blog post submission: <title>`.
+- A pull request is created automatically.
 - GitHub attachments in the body are downloaded to `assets/img/posts/`.
-- Markdown image links are rewritten to local paths.
+- Attachment image links are rewritten to local assets and inserted with `figure.liquid`.
+- EXIF orientation is corrected automatically when needed.
+- Large attached raster images are optimized automatically to fit the current workflow budget when possible.
+- For submissions from non-maintainers, maintainer review is requested automatically.
 - Publication happens only after maintainer review and merge.
 
 Generated paths:
 
 - Post markdown: `_posts/<lang>/YYYY-MM-DD-<slug>.md`
-- Image assets: `assets/img/posts/YYYY-MM-DD_<slug>_issue<no>_<index>.<ext>`
+- If the same post filename already exists: `_posts/<lang>/YYYY-MM-DD-<slug>-issue<issue_number>.md`
+- Image assets: `assets/img/posts/YYYY-MM-DD_<slug>_issue<issue_number>_<index>.<ext>`
 
 ## For Maintainer / 管理者向け
 
 1. Review the auto-generated pull request.
-2. Confirm front matter values (`title`, `date`, `author`) and post path.
-3. Confirm downloaded images, display, and publication rights.
+2. Confirm front matter values such as `title`, `date`, and `author`, plus the target post path.
+3. Confirm downloaded images, formatting, and publication rights.
 4. Approve and merge when ready.
