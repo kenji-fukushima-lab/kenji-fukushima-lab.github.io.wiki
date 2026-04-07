@@ -10,11 +10,10 @@
 ## For Lab Members / ラボメンバー向け
 
 1. Open the form `👤 Profile update` from the link above.
-2. Check `これは自分自身のプロフィール更新です / This updates my own profile`.
-3. Leave `プロフィールファイル指定 / Profile File Override` blank in normal use.
-4. Fill only the fields you want to change.
-5. If you want to replace your profile photo, drag and drop one image into `プロフィール写真 / Profile Photo`.
-6. Submit the Issue.
+2. Leave `プロフィールファイル指定 / Profile File Override` blank in normal use.
+3. Fill only the fields you want to change.
+4. If you want to replace your profile photo, drag and drop one image into `プロフィール写真 / Profile Photo`.
+5. Submit the Issue.
 
 ### Field Notes / 入力時の注意
 
@@ -22,6 +21,8 @@
   このフォームは自分自身のプロフィール更新用です。
 - The target profile file is usually detected automatically by matching the Issue submitter's GitHub username to the profile's `github:` field.
   通常は、Issue を送信した GitHub ユーザー名とプロフィール front matter の `github:` を照合して対象ファイルが自動判定されます。
+- Whether the update is for your own profile is checked automatically. There is no confirmation checkbox.
+  自分のプロフィール更新かどうかは自動判定されます。確認用のチェック項目はありません。
 - If no profile file has a matching `github:` value yet, the workflow fails. In that case, ask a maintainer to fix the profile file first.
   一致する `github:` 値を持つプロフィールファイルがまだない場合、自動処理は失敗します。その場合は、まずメンテナにプロフィールファイル側を修正してもらってください。
 - `Profile File Override` is for maintainers only. Leave it blank unless auto-detection failed and a maintainer is helping.
